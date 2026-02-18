@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hi im kunal </title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+/* Coolvetica Font */
+@font-face {
+  font-family: 'Coolvetica';
+  src: url("https://raw.githubusercontent.com/kunal21023/RavanGame/main/CoolveticaRg.ttf.otf") format("truetype");
+}
+
+body{
+  margin:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+  background: url("https://raw.githubusercontent.com/kunal21023/RavanGame/main/blackpaper.jpeg") repeat;
+  background-size: cover;
+  position: relative;
+  color:white;
+}
+
+/* Overlay to dim the black paper */
+body::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background-color: rgba(0,0,0,0.6); /* decrease opacity here */
+  z-index:0;
+}
+
+.game{
+  width:360px;
+  height:640px;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 0 40px rgba(0,0,0,0.8);
+  position:relative;
+  z-index:1;
+}
+
+/* Slides */
+.slide{
+  display:none;
+  width:100%;
+  height:100%;
+  padding:30px;
+  box-sizing:border-box;
+  text-align:center;
+  font-family:'Coolvetica';
+  position:absolute;
+  animation:fade 0.5s ease;
+  color:white; /* ensure letters are white */
+}
+
+.active{ display:block; }
+
+@keyframes fade{
+  from{opacity:0; transform:scale(0.95);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* First slide */
+.first-slide{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.first-slide img{
+  width:180px;
+  margin-top:20px;
+  border-radius:15px;
+  transition: opacity 1.5s ease;
+}
+
+/* Fade out class */
+.fade-out {
+  opacity:0;
+}
+
+/* Monkey background for question slides */
+.monkey-bg{
+  background:url("https://raw.githubusercontent.com/kunal21023/RavanGame/main/Monkey.jpg.jpg") no-repeat center;
+  background-size:cover;
+}
+
+.overlay{
+  background:rgba(0,0,0,0.6);
+  width:100%;
+  height:100%;
+  position:absolute;
+  top:0;
+  left:0;
+  z-index:1;
+}
+
+.content{
+  position:relative;
+  z-index:2;
+  margin-top:20px;
+  color:white; /* letters visible */
+}
+
+h1{
+  font-size:32px;
+  margin-bottom:15px;
+}
+
+.question{
+  font-size:26px;
+  margin:30px 0;
+}
+
+.options{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.option{
+  padding:12px 18px;
+  border:none;
+  border-radius:15px;
+  cursor:pointer;
+  font-size:15px;
+  background:linear-gradient(45deg,#00c6ff,#0072ff);
+  color:white;
+  transition:0.3s;
+}
+
+.option:hover{
+  transform:scale(1.1);
+}
+
+.start-btn{
+  background:linear-gradient(45deg,#f7971e,#ffd200);
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+
+.final-img{
+  width:200px;
+  border-radius:15px;
+  margin-top:20px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="game">
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://raw.githubusercontent.com/kunal21023/RavanGame/main/bgfunny.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="moveSound" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+
+<!-- FIRST SLIDE -->
+<div id="firstSlide" class="first-slide active">
+  <img src="https://raw.githubusercontent.com/kunal21023/RavanGame/main/shatshriakal.jpg.jpg" alt="Shat Shri Akal">
+  <div class="content">
+    <h1>hi im kunal</h1>
+    <div class="question">Confirm you are Ravan</div>
+    <div class="options">
+      <button class="option start-btn" onclick="startGame()">START</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTION SLIDES -->
+<div class="slide monkey-bg">
+  <div class="overlay"></div>
+  <div class="content">
+    <div class="question">Are you a foody? 🍕</div>
+    <div class="options">
+      <button class="option" onclick="nextSlide()">Yeh koi sawaal 😂</button>
+      <button class="option" onclick="nextSlide()">Haa hu 😎</button>
+    </div>
+  </div>
+</div>
+
+<div class="slide monkey-bg">
+  <div class="overlay"></div>
+  <div class="content">
+    <div class="question">Tumhara papa kya karte? </div>
+    <div class="options">
+      <button class="option" onclick="moveButton(this)">Doctor hai </button>
+      <button class="option" onclick="nextSlide()">Chor hai </button>
+    </div>
+  </div>
+</div>
+
+<div class="slide monkey-bg">
+  <div class="overlay"></div>
+  <div class="content">
+    <div class="question">confirm you name ? </div>
+    <div class="options">
+      <button class="option" onclick="nextSlide()">Ravan</button>
+      <button class="option" onclick="nextSlide()">Kumbhkaran</button>
+      <button class="option" onclick="moveButton(this)">Kya karoge lala!</button>
+    </div>
+  </div>
+</div>
+
+<div class="slide monkey-bg">
+  <div class="overlay"></div>
+  <div class="content">
+    <div class="question">Tu bhai nahi ha?</div>
+    <div class="options">
+      <button class="option" onclick="moveButton(this)">Haa hu </button>
+      <button class="option" onclick="nextSlide()">naah Nhi hu </button>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL SLIDE -->
+<div class="slide">
+  <div class="content">
+    <h1>changa ji pta tha </h1>
+    <img class="final-img" src="https://raw.githubusercontent.com/kunal21023/RavanGame/main/paratha.jpg.jpg" alt="Aloo Paratha">
+  </div>
+</div>
+
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+
+function startGame(){
+  const firstImage = document.querySelector("#firstSlide img");
+
+  // Fade out the first image
+  firstImage.classList.add("fade-out");
+
+  // Wait for fade animation then remove first slide
+  setTimeout(() => {
+    document.getElementById("firstSlide").style.display = "none";
+    current = 0;
+    slides[current].classList.add("active");
+    document.getElementById("bgMusic").play();
+  }, 1500); // same as CSS transition
+}
+
+function nextSlide(){
+  slides[current].classList.remove("active");
+  current++;
+  if(current < slides.length){
+    slides[current].classList.add("active");
+  }
+}
+
+function moveButton(btn){
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*70+"%";
+  btn.style.top=Math.random()*70+"%";
+  navigator.vibrate(200);
+  document.getElementById("moveSound").play();
+}
+
+function disableButton(btn){
+  btn.disabled=true;
+  btn.innerText="bhai nhi na hai";
+  confetti({ particleCount:150, spread:100 });
+}
+</script>
+
+</body>
+</html>
